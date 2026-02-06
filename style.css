@@ -1,0 +1,46 @@
+@import url('vazirmatn.css');
+
+:root {
+    --bs-font-sans-serif: Vazirmatn !important; /* فونت فارسی برای کل صفحه */
+}
+
+body {
+    direction: rtl; /* جهت راست به چپ برای متن فارسی */
+    background-color: #f8f9fa;
+    margin: 10px; /* حاشیه خارجی برای کل صفحه */
+    font-size: 14px; /* اندازه فونت پیش‌فرض */
+}
+
+.sidebar {
+    min-height: 100vh;
+    background-color: #343a40;
+    color: white;
+    padding: 1rem;
+}
+
+.sidebar a {
+    display: block;
+    color: #ddd;
+    text-decoration: none;
+    padding: 0.6rem;
+    border-radius: 0.4rem;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background-color: #495057;
+    color: #fff;
+}
+
+.task-item {
+    background: white;
+    border-radius: 0.5rem;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.8rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.filter-buttons a.active {
+    font-weight: bold;
+    text-decoration: underline;
+}

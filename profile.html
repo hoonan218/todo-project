@@ -1,0 +1,82 @@
+{% extends "layout.html" %}
+{% block title %}پروفایل{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar (desktop) -->
+        <div class="col-md-3 col-lg-2 sidebar d-none d-md-block">
+            <h4 class="mb-4"><i class="bi bi-list-task me-2"></i>منوی کاربر</h4>
+            <a href="{{ url_for('index') }}">
+                <i class="bi bi-house-door"></i> خانه
+            </a>
+            <a href="{{ url_for('profile') }}" class="active">
+                <i class="bi bi-person"></i> پروفایل
+            </a>
+            <a href="{{ url_for('logout') }}">
+                <i class="bi bi-box-arrow-right"></i> خروج
+            </a>
+        </div>
+
+        <!-- Main content -->
+        <div class="col-md-9 col-lg-10 p-4">
+            <!-- Mobile Menu -->
+            <div class="d-md-none mb-3 text-end">
+                <button class="btn btn-dark" data-bs-toggle="collapse" data-bs-target="#mobileSidebar">
+                    <i class="bi bi-list"></i> منو
+                </button>
+                <div id="mobileSidebar" class="collapse mt-2">
+                    <div class="list-group">
+                        <a href="{{ url_for('index') }}" class="list-group-item list-group-item-action">خانه</a>
+                        <a href="{{ url_for('profile') }}" class="list-group-item list-group-item-action">پروفایل</a>
+                        <a href="{{ url_for('logout') }}" class="list-group-item list-group-item-action">خروج</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="mb-4"><i class="bi bi-person-circle me-2"></i>پروفایل من</h2>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <form method="post" class="row g-3">
+
+                <div class="form-floating col-md-6 position-relative">
+                    <input type="password" name="password" id="password" class="form-control" placeholder="رمز جدید" required>
+                    <label for="password"><i class="bi bi-lock me-1"></i> رمز جدید</label>
+                    <button type="button" class="btn btn-link position-absolute top-50 end-0 translate-middle-y pe-3 text-muted"
+                            onclick="togglePassword()" style="text-decoration: none;">
+                    <i class="bi bi-eye-slash" id="toggleIcon"></i>
+                    </button>
+                </div>
+
+                <div class="form-floating col-md-6 position-relative">
+                    <input type="email" name="email" id="email" class="form-control" placeholder="ایمل" value="{{ user['email'] }}" required>
+                    <label for="email"><i class="bi bi-envelope me-1"></i> ایمیل</label>
+                </div>
+
+                <div class="col-12 d-grid">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-save me-1"></i>ذخیره تغییرات</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+function togglePassword() {
+    const pwd = document.getElementById('password');
+    const icon = document.getElementById('toggleIcon');
+    if (pwd.type === 'password') {
+        pwd.type = 'text';
+        icon.classList.remove('bi-eye');
+        icon.classList.add('bi-eye-slash');
+    } else {
+        pwd.type = 'password';
+        icon.classList.remove('bi-eye-slash');
+        icon.classList.add('bi-eye');
+    }
+}
+</script>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "layout.html" %}
+{% block title %}ویرایش وظیفه{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-4">
+                    <h4 class="card-title mb-4 text-center fw-bold">
+                        <i class="bi bi-pencil-square me-1"></i> ویرایش وظیفه
+                    </h4>
+
+                    {% if task %}
+                    <form method="post" class="d-grid gap-3">
+                        <!-- Task name -->
+                        <div class="form-floating">
+                            <input type="text" name="task" id="task" value="{{ task.task }}" class="form-control" placeholder="نام وظیفه" required>
+                            <label for="task"><i class="bi bi-card-text me-1"></i> نام وظیفه</label>
+                        </div>
+
+                        <!-- Due date -->
+                        <div class="input-group">
+                            <!-- <input type="text" name="due_date" class="form-control" data-name="dtp1-text" /> -->
+                            <div class="form-floating">
+                                <input type="text" name="due_date" class="form-control" data-name="dtp1-text" value="{{ task.due_date if task.due_date else '' }}">
+                                <label for="due_date"><i class="bi bi-calendar-date me-1"></i> تاریخ انجام</label>
+                            </div>
+                            <a type="button" class="input-group-text cursor-pointer" id="dtp1"><i class="bi bi-calendar"></i></a>
+                        </div>
+                        <!-- Category -->
+                        <div class="form-floating">
+                            <select name="category" id="category" class="form-select" required>
+                                {% for cat in categories %}
+                                    <option value="{{ cat }}" {% if cat == task.category %}selected{% endif %}>{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                            <label for="category"><i class="bi bi-tags me-1"></i> دسته‌بندی</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mt-2">
+                            <i class="bi bi-save me-1"></i> ذخیره تغییرات
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-right"></i> بازگشت
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="alert alert-warning text-center">
+                        <i class="bi bi-exclamation-triangle me-1"></i> وظیفه پیدا نشد!
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                            <i class="bi bi-arrow-right"></i> بازگشت
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    const dtp1Instance = new mds.MdsPersianDateTimePicker(document.getElementById("dtp1"), {
+      targetTextSelector: '[data-name="dtp1-text"]',
+    });
+</script>
+
+{% if task.due_date: %}
+<script>
+    let date = "{{ task.due_date }}".split("/")
+    let year = parseInt(date[0])
+    let month = parseInt(date[1])
+    let day = parseInt(date[2])
+    dtp1Instance.setDatePersian(year, month, day);
+</script>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "layout.html" %}
+
+{% block title %}داشبورد{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar d-none d-md-block">
+            <h4 class="mb-4"><i class="bi bi-list-task me-2"></i>منوی کاربر</h4>
+            <a href="{{ url_for('index') }}" class="active">
+                <i class="bi bi-house-door"></i> خانه
+            </a>
+            <a href="{{ url_for('profile') }}">
+                <i class="bi bi-person"></i> پروفایل
+            </a>
+            <a href="{{ url_for('logout') }}">
+                <i class="bi bi-box-arrow-right"></i> خروج
+            </a>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 p-4">
+            <!-- Mobile Menu -->
+            <div class="d-md-none mb-3 text-end">
+                <button class="btn btn-dark" data-bs-toggle="collapse" data-bs-target="#mobileSidebar">
+                    <i class="bi bi-list"></i> منو
+                </button>
+                <div id="mobileSidebar" class="collapse mt-2">
+                    <div class="list-group">
+                        <a href="{{ url_for('index') }}" class="list-group-item list-group-item-action">خانه</a>
+                        <a href="{{ url_for('profile') }}" class="list-group-item list-group-item-action">پروفایل</a>
+                        <a href="{{ url_for('logout') }}" class="list-group-item list-group-item-action">خروج</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="mb-4"><i class="bi bi-check2-square me-2"></i>وظایف من</h2>
+
+            {% if error %}
+                <div class="alert alert-danger">{{ error }}</div>
+            {% endif %}
+
+            <!-- Search & Filter -->
+            <form method="get" class="row g-2 mb-4">
+                <div class="col-md-5">
+                    <input type="text" name="search" class="form-control" placeholder="جستجو..." value="{{ search_query }}">
+                </div>
+                <div class="col-md-4">
+                    <select name="category" class="form-select">
+                        <option value="">همه دسته‌ها</option>
+                        {% for cat in categories %}
+                            <option value="{{ cat }}" {% if category_filter == cat %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-3 d-grid">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-filter"></i> فیلتر</button>
+                </div>
+            </form>
+
+            <!-- Add Task -->
+            <form method="post" action="#" class="row g-2 align-items-end mb-4">
+                <div class="col-md-4">
+                    <input type="text" name="task" class="form-control" placeholder="وظیفه جدید..." required>
+                </div>
+                <div class="col-md-3">
+                    <div class="input-group">
+                        <a type="button" class="input-group-text cursor-pointer" id="dtp1"><i class="bi bi-calendar"></i></a>
+                        <input type="text" name="due_date" class="form-control" data-name="dtp1-text" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <select name="category" class="form-select" required>
+                        {% for cat in categories %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-grid">
+                    <button type="submit" class="btn btn-success"><i class="bi bi-plus-circle"></i> اضافه کن</button>
+                </div>
+            </form>
+
+            <!-- Filter Buttons -->
+            <div class="mb-3 filter-buttons">
+                <a href="{{ url_for('index', filter='all') }}" class="me-2 {% if filter_type == 'all' %}active{% endif %}">همه</a> |
+                <a href="{{ url_for('index', filter='completed') }}" class="mx-2 {% if filter_type == 'completed' %}active{% endif %}">انجام‌شده</a> |
+                <a href="{{ url_for('index', filter='pending') }}" class="ms-2 {% if filter_type == 'pending' %}active{% endif %}">در انتظار</a>
+            </div>
+
+            <!-- Task List -->
+            {% for task in tasks %}
+                <div class="task-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ task.task }}</strong>
+                        <div class="text-muted small">
+                            دسته: {{ task.category }} | تاریخ: {{ task.due_date }} | ایجاد: {{ task.created_at | to_jalali }}
+                        </div>
+                    </div>
+                    <div>
+                        {% if task.completed %}
+                            <span class="text-success"><i class="bi bi-check-circle-fill"></i></span>
+                        {% else %}
+                            <a href="/complete/{{ task.id }}" class="btn btn-sm btn-outline-success"><i class="bi bi-check2"></i></a>
+                        {% endif %}
+                        <a href="/edit/{{ task.id }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <a href="/delete/{{ task.id }}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-muted">هیچ وظیفه‌ای یافت نشد.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block script %}
+<script>
+    const dtp1Instance = new mds.MdsPersianDateTimePicker(document.getElementById("dtp1"), {
+        targetTextSelector: '[data-name="dtp1-text"]',
+    });
+</script>
+{% endblock %}
